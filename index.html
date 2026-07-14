@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PACT Support Agent</title>
+
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        /* Only the container needs sizing. You cannot style the iframe's
+           internals — it is cross-origin. Chrome is controlled via SDK options. */
+        #glean-app {
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="glean-app"></div>
+
+    <script defer src="https://app.glean.com/embedded-search-latest.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            GleanWebSDK.renderChat(
+                document.getElementById("glean-app"),
+                {
+                    agentId: "9dc74e85314644b7bc0689c64786b008",
+
+                    // --- Controls that strip the surrounding chat chrome ---
+                    // Hide the left conversation-history / navigation rail:
+                    showHistory: false,
+                    // Pin the UI to a single agent so no agent switcher/nav appears:
+                    agentAlwaysActive: true
+                }
+            );
+        });
+    </script>
+</body>
+</html>
